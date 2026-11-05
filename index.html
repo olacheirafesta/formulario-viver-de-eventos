@@ -160,6 +160,30 @@ body.escuro .voltar:hover{border-color:var(--papel)}
       .aviso-topo{font-size:9.5px;letter-spacing:.1em;padding:9px 12px}
     }
 </style>
+<!-- 05/11/2026: Google Analytics com aviso de cookies (aprovado pela Adriana) -->
+<!-- Google Analytics 4 (G-X3PHXX3M13), 26/10/2026. Só mede depois de a pessoa aceitar (modo de consentimento do Google). -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var _ebsC=null;try{_ebsC=localStorage.getItem("ebs-cookies")}catch(e){}
+gtag("consent","default",{analytics_storage:_ebsC==="sim"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+gtag("js",new Date());gtag("config","G-X3PHXX3M13");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X3PHXX3M13"></script>
+<style>
+.ebs-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#111110;border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(17,17,16,.16);font-family:"Red Hat Display",Arial,sans-serif;font-size:14px;line-height:1.55;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ebs-ck p{flex:1 1 260px;margin:0}
+.ebs-ck a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ebs-ck button{font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;cursor:pointer;border:1px solid #111110;background:#fff;color:#111110}
+.ebs-ck button.sim{background:#111110;color:#fff}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){if(_ebsC)return;
+var d=document.createElement("div");d.className="ebs-ck";d.setAttribute("role","dialog");d.setAttribute("aria-label","Cookies");
+d.innerHTML='<p>Usamos cookies de estatística para perceber que páginas são úteis e melhorar o site. <a href="https://eventbusinessschool.pt/privacidade">Saber mais</a></p><button type="button" class="nao">Recusar</button><button type="button" class="sim">Aceitar</button>';
+function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(v==="sim")gtag("consent","update",{analytics_storage:"granted"});d.remove()}
+d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").onclick=function(){fim("nao")};document.body.appendChild(d)});
+</script>
+
 </head>
 <body>
 
@@ -445,7 +469,21 @@ body.escuro .voltar:hover{border-color:var(--papel)}
   var Q = new URLSearchParams(location.search);
   var SID = Math.random().toString(36).slice(2, 12);
   var jaVisto = {};
-  function utm(k){ return Q.get(k) || ''; }
+  /* 05/11/2026 (vendas e Adriana): sem utm no link, a origem sai do site de onde a pessoa veio
+     (Google, Instagram, ChatGPT...), para nenhuma candidatura chegar sem origem. Não grava nada no aparelho. */
+  var ORIGEM = (function(){
+    if (Q.get('utm_source')) return {};
+    var r = document.referrer, h = '';
+    try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch(e){}
+    if (!h) return {utm_source:'direto', utm_medium:'nenhum'};
+    var mapa = [[/google\./,'google','organico'],[/bing\./,'bing','organico'],[/duckduckgo\./,'duckduckgo','organico'],
+      [/chatgpt\.com|openai\.com/,'chatgpt','ia'],[/perplexity\./,'perplexity','ia'],[/gemini\.google/,'gemini','ia'],[/claude\.ai/,'claude','ia'],
+      [/instagram\./,'instagram','referrer'],[/facebook\.|fb\.|messenger\./,'facebook','referrer'],[/youtube\.|youtu\.be/,'youtube','referrer'],
+      [/linkedin\./,'linkedin','referrer'],[/eventbusinessschool\.(pt|com)$/,'site','referrer'],[/circle\.so/,'circle','referrer'],[/mailerlite|mlsend/,'email','referrer']];
+    for (var i = 0; i < mapa.length; i++) if (mapa[i][0].test(h)) return {utm_source:mapa[i][1], utm_medium:mapa[i][2], utm_content:h};
+    return {utm_source:h.slice(0,60), utm_medium:'referrer'};
+  })();
+  function utm(k){ return Q.get(k) || ORIGEM[k] || ''; }
   function track(evento, detalhe){
     var chave = evento + (detalhe || '');
     if (jaVisto[chave]) return;
