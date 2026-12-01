@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 01/12/2026 · percurso do lead (sistemas): o mesmo script do site; regra dos UTM em docs/UTM.md do kit -->
+<script src="https://eventbusinessschool.pt/js/ebs-origem.js?v=0112"></script>
 <title>Viver de Eventos · Event Business School</title>
 <meta name="description" content="Responde a estas perguntas para eu perceber em que momento estás. No fim, mostro-te o passo certo para ti.">
 <!-- Meta Pixel (Píxel de Adriana - EBS Novo) -->
@@ -180,7 +182,7 @@ gtag("js",new Date());gtag("config","G-X3PHXX3M13");
 document.addEventListener("DOMContentLoaded",function(){if(_ebsC)return;
 var d=document.createElement("div");d.className="ebs-ck";d.setAttribute("role","dialog");d.setAttribute("aria-label","Cookies");
 d.innerHTML='<p>Usamos cookies de estatística para perceber que páginas são úteis e melhorar o site. <a href="https://eventbusinessschool.pt/privacidade">Saber mais</a></p><button type="button" class="nao">Recusar</button><button type="button" class="sim">Aceitar</button>';
-function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(v==="sim")gtag("consent","update",{analytics_storage:"granted"});d.remove()}
+function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(window.EBSO)EBSO.consentir(v);if(v==="sim")gtag("consent","update",{analytics_storage:"granted"});d.remove()}
 d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").onclick=function(){fim("nao")};document.body.appendChild(d)});
 </script>
 
@@ -473,6 +475,9 @@ d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").o
      (Google, Instagram, ChatGPT...), para nenhuma candidatura chegar sem origem. Não grava nada no aparelho. */
   var ORIGEM = (function(){
     if (Q.get('utm_source')) return {};
+    /* 01/12/2026 · quem vem de uma página EBS traz a origem de lá (percurso do lead, js/ebs-origem.js) */
+    var o = window.EBSO && EBSO.origem();
+    if (o && o.utm_source && o.utm_source !== 'direto') return o;
     var r = document.referrer, h = '';
     try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch(e){}
     if (!h) return {utm_source:'direto', utm_medium:'nenhum'};
@@ -708,6 +713,7 @@ d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").o
     var quadro = secao.querySelector('iframe[data-src]');
     if (quadro) { quadro.src = quadro.dataset.src; quadro.removeAttribute('data-src'); }
     envia(false);
+    if (window.EBSO && dados.email) EBSO.passo('candidatura', {email: dados.email, nome: dados.nome, detalhe: dados.destino || ''}); /* 01/12 · percurso */
   }
 
   function corpo(parcialFlag){
@@ -719,7 +725,8 @@ d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").o
       utm_content: utm('utm_content'),
       consentimento: dados.consentimento || { marcado: false },
       event_id: dados.event_id || '', fbp: cookie('_fbp'), fbc: fbc(),
-      event_source_url: location.href.split('#')[0]
+      event_source_url: location.href.split('#')[0],
+      visitante: window.EBSO ? EBSO.id() : ''   /* 01/12 · percurso do lead */
     });
   }
   /* identificadores da Meta para o evento do servidor (13/10) */
