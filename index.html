@@ -7,13 +7,16 @@
 <script src="https://eventbusinessschool.pt/js/ebs-origem.js?v=0112"></script>
 <title>Viver de Eventos · Event Business School</title>
 <meta name="description" content="Responde a estas perguntas para eu perceber em que momento estás. No fim, mostro-te o passo certo para ti.">
-<!-- Meta Pixel (Píxel de Adriana - EBS Novo) -->
+<!-- Meta Pixel (Píxel de Adriana - EBS Novo) · 01/12/2026 (sim da Adriana): só carrega depois de «Aceitar» no aviso de cookies,
+     como no Plano 2027. O evento do servidor (CAPI, api/candidatura) continua sem depender disto. -->
 <script>
+window.ebsLigaPixel=function(){ if(window.fbq) return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','641108990769540');
-fbq('track','PageView');
+fbq('track','PageView'); };
+(function(){ var c=null; try{ c=localStorage.getItem('ebs-cookies'); }catch(e){} if(!c){ var m=document.cookie.match(/(?:^|; )ebs_ck=([^;]*)/); if(m) c=m[1]; }
+  if(c==='sim') window.ebsLigaPixel(); })();
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=641108990769540&ev=PageView&noscript=1" alt=""></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
@@ -182,7 +185,7 @@ gtag("js",new Date());gtag("config","G-X3PHXX3M13");
 document.addEventListener("DOMContentLoaded",function(){if(_ebsC)return;
 var d=document.createElement("div");d.className="ebs-ck";d.setAttribute("role","dialog");d.setAttribute("aria-label","Cookies");
 d.innerHTML='<p>Usamos cookies de estatística para perceber que páginas são úteis e melhorar o site. <a href="https://eventbusinessschool.pt/privacidade">Saber mais</a></p><button type="button" class="nao">Recusar</button><button type="button" class="sim">Aceitar</button>';
-function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(window.EBSO)EBSO.consentir(v);if(v==="sim")gtag("consent","update",{analytics_storage:"granted"});d.remove()}
+function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(v==="sim"&&window.ebsLigaPixel)ebsLigaPixel();if(window.EBSO)EBSO.consentir(v);if(v==="sim")gtag("consent","update",{analytics_storage:"granted"});d.remove()}
 d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").onclick=function(){fim("nao")};document.body.appendChild(d)});
 </script>
 
