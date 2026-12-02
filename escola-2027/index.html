@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Candidatura à Event Business School · versão escola 2027 (texto aprovado pela Adriana a 27/11/2026:
+     campanhas/dezembro-2026/formulario-escola-2027-proposta.html). POR PUBLICAR. Base técnica: ../index.html.
+     Modo de teste: fora de candidatura.eventbusinessschool.pt, ou com ?teste=1, não envia nada a lado nenhum
+     (sem webhook, reserva, eventos, pixel nem Analytics); o que seria enviado fica em window.__ebsEnvios. -->
+<script>
+window.EBS_TESTE = location.hostname !== 'candidatura.eventbusinessschool.pt' || /[?&]teste=1\b/.test(location.search);
+if (window.EBS_TESTE) document.documentElement.setAttribute('data-teste', '1');
+</script>
+<!-- 01/12/2026 · percurso do lead (sistemas): o mesmo script do site; regra dos UTM em docs/UTM.md do kit -->
+<!-- em modo de teste não se carrega: o script regista sozinho cada página vista na tabela percurso -->
+<script>if (!window.EBS_TESTE) document.write('<script src="https://eventbusinessschool.pt/js/ebs-origem.js?v=0112"><\/script>');</script>
+<title>Candidatura à Event Business School</title>
+<meta name="description" content="Candidatura à Event Business School.">
+<meta name="robots" content="noindex">
+<!-- Meta Pixel (Píxel de Adriana - EBS Novo) · só carrega depois de «Aceitar» no aviso de cookies, e nunca em modo de teste. -->
+<script>
+window.ebsLigaPixel=function(){ if(window.fbq || window.EBS_TESTE) return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','641108990769540');
+fbq('track','PageView'); };
+(function(){ var c=null; try{ c=localStorage.getItem('ebs-cookies'); }catch(e){} if(!c){ var m=document.cookie.match(/(?:^|; )ebs_ck=([^;]*)/); if(m) c=m[1]; }
+  if(c==='sim') window.ebsLigaPixel(); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Red+Hat+Display:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/abertura-rosa.jpg">
+<style>
+:root{--tinta:#111110;--suave:#6F6B63;--fraca:#B8B4AC;--linha:#E2DED6;--papel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{accent-color:#111110;margin:0;background:var(--papel);color:var(--tinta);font-family:'Red Hat Display',system-ui,-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,li,span{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+::selection{background:var(--tinta);color:var(--papel)}
+
+.progresso{position:fixed;top:0;left:0;right:0;height:2px;background:var(--linha);z-index:30}
+.progresso i{display:block;height:100%;width:5%;background:var(--tinta);transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.marca{position:fixed;top:20px;left:20px;height:20px;z-index:30}
+.marca img{height:100%;width:auto;display:block}
+.voltar{position:fixed;right:18px;bottom:18px;width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer;z-index:30}
+.voltar:hover{border-color:var(--tinta)}
+.voltar[hidden]{display:none}
+.voltar svg{width:15px;height:15px;display:block}
+
+#palco{position:relative;width:100%}
+.ecra{display:none;flex-direction:column;justify-content:center;width:100%;min-height:100vh;min-height:100svh;padding:78px 20px 92px}
+.ecra.on{display:flex;animation:sobe .44s cubic-bezier(.22,.61,.36,1) both}
+.ecra.sai{display:flex;position:absolute;top:0;left:0;right:0;animation:vai .26s ease-in both;pointer-events:none}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes vai{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.ecra.on,.ecra.sai{animation:none}.progresso i{transition:none}}
+.bloco{width:100%;max-width:600px}
+.bloco.largo{max-width:680px}
+
+.pergunta{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:500;font-size:clamp(27px,6.6vw,44px);line-height:1.16;text-wrap:pretty}
+.titulo{margin:0;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(23px,5vw,34px);line-height:1.24;text-wrap:pretty}
+.sub{margin:30px 0 0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:400;font-size:clamp(20px,4.2vw,26px);line-height:1.28;text-wrap:pretty}
+.texto{margin:22px 0 0;max-width:600px;font-size:16px;line-height:1.75;color:var(--suave);text-wrap:pretty}
+.texto.forte{color:var(--tinta)}
+.programa{margin:18px 0 0;padding:4px 0 0;border-top:1px solid var(--linha)}
+.programa .texto{margin-top:16px;color:var(--tinta)}
+
+form.bloco{margin:0}
+.campo{margin:34px 0 0}
+.campo input,.campo textarea{width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--tinta);border-radius:0;background:transparent;color:var(--tinta);font-family:inherit;font-size:20px;line-height:1.5;outline:none;-webkit-appearance:none}
+.campo textarea{resize:none;min-height:112px}
+.campo input::placeholder,.campo textarea::placeholder{color:var(--fraca)}
+.campo input:focus,.campo textarea:focus{box-shadow:inset 0 -1px 0 var(--tinta)}
+.campo.mal input,.campo.mal textarea{border-bottom-color:var(--suave)}
+.erro{margin:12px 0 0;font-size:14px;color:var(--tinta)}
+.erro[hidden]{display:none}
+.autoriza{display:flex;gap:12px;align-items:flex-start;margin:26px 0 0;max-width:560px;font-size:15px;line-height:1.6;color:var(--tinta);cursor:pointer}
+.pele-video .autoriza{color:#fff}
+.autoriza input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--tinta);cursor:pointer}
+.acoes{display:flex;align-items:center;gap:18px;margin:30px 0 0}
+.dica{display:none;font-size:12px;letter-spacing:.14em;color:var(--suave)}
+.btn{padding:16px 32px;border:0;background:var(--tinta);color:var(--papel);font-family:inherit;font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;display:inline-block}
+.btn:hover{background:#3B3934}
+
+.opcoes{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--linha)}
+.opcoes li{border-bottom:1px solid var(--linha)}
+.opcoes button{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:14px 2px;border:0;background:transparent;color:var(--tinta);font-family:inherit;font-size:17px;line-height:1.4;text-align:left;cursor:pointer}
+.opcoes .tecla{display:none;flex:none;width:20px;font-size:12px;color:var(--suave)}
+.opcoes .rot{flex:1}
+.opcoes .caixa{flex:none;width:12px;height:12px;border:1px solid var(--tinta)}
+.opcoes button:hover .caixa,.opcoes button:focus-visible .caixa,.opcoes button.escolhida .caixa{background:var(--tinta)}
+.opcoes button:hover .rot{padding-left:4px;transition:padding-left .18s ease}
+
+/* abertura: vídeo de um evento EBS (sala montada, sem pessoas) com texto branco por cima */
+.ecra.pele-video{position:relative;justify-content:flex-end;overflow:hidden;color:var(--papel);background:#2a2520}
+.fundo{position:absolute;inset:0;z-index:0}
+.fundo video,.fundo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,16,.9) 0%,rgba(17,17,16,.78) 48%,rgba(17,17,16,.42) 78%,rgba(17,17,16,.3) 100%)}
+.pele-video .bloco{position:relative;z-index:1}
+.pele-video .texto{color:rgba(255,255,255,.94);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.pele-video .titulo{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.pele-video .btn{background:var(--papel);color:var(--tinta)}
+.pele-video .btn:hover{background:#E8E4DC}
+.kicker{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--suave)}
+.pele-video .kicker{color:rgba(255,255,255,.82)}
+body.escuro .marca img{filter:invert(1)}
+body.escuro .progresso{background:rgba(255,255,255,.24)}
+body.escuro .progresso i{background:var(--papel)}
+
+/* marcação da conversa (só quem pode investir) */
+.marcacao[hidden]{display:none}
+.marcacao .sub{margin-top:40px}
+.btn.grande{display:block;width:100%;padding:20px 24px;font-size:14px;text-align:center}
+.so-pc{display:none}
+.agenda{margin:26px 0 0;height:860px;border-top:1px solid var(--linha)}
+.agenda iframe{display:block;width:100%;height:100%;border:0}
+.ecra.com-marcacao{justify-content:flex-start}
+@media (min-width:640px){.so-tel{display:none}.so-pc{display:block}}
+
+:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+.pele-video :focus-visible{outline-color:#fff}
+
+@media (min-width:640px){
+  .ecra{padding:96px 40px 104px}
+  .marca{top:26px;left:34px;height:22px}
+  .voltar{right:26px;bottom:26px}
+  .dica{display:inline}
+  .opcoes .tecla{display:block}
+  .texto{font-size:17px}
+}
+@media (min-width:1000px){
+  .ecra{padding:112px 8vw 112px}
+  .ecra.pele-video{padding-bottom:9vh}
+}
+</style>
+<!-- Google Analytics 4 (G-X3PHXX3M13). Só mede depois de a pessoa aceitar (modo de consentimento do Google); nunca em modo de teste. -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var _ebsC=null;try{_ebsC=localStorage.getItem("ebs-cookies")}catch(e){}if(!_ebsC){var _ebsM=document.cookie.match(/(?:^|; )ebs_ck=([^;]*)/);if(_ebsM)_ebsC=_ebsM[1];}
+if(!window.EBS_TESTE){
+gtag("consent","default",{analytics_storage:_ebsC==="sim"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+gtag("js",new Date());gtag("config","G-X3PHXX3M13");
+var _ga=document.createElement("script");_ga.async=true;_ga.src="https://www.googletagmanager.com/gtag/js?id=G-X3PHXX3M13";document.head.appendChild(_ga);
+}
+</script>
+<style>
+.ebs-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#111110;border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(17,17,16,.16);font-family:"Red Hat Display",Arial,sans-serif;font-size:14px;line-height:1.55;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ebs-ck p{flex:1 1 260px;margin:0}
+.ebs-ck a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ebs-ck button{font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;cursor:pointer;border:1px solid #111110;background:#fff;color:#111110}
+.ebs-ck button.sim{background:#111110;color:#fff}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){if(_ebsC)return;
+var d=document.createElement("div");d.className="ebs-ck";d.setAttribute("role","dialog");d.setAttribute("aria-label","Cookies");
+d.innerHTML='<p>Usamos cookies de estatística para perceber que páginas são úteis e melhorar o site. <a href="https://eventbusinessschool.pt/privacidade">Saber mais</a></p><button type="button" class="nao">Recusar</button><button type="button" class="sim">Aceitar</button>';
+function fim(v){try{localStorage.setItem("ebs-cookies",v)}catch(e){}if(v==="sim"&&window.ebsLigaPixel)ebsLigaPixel();if(window.EBSO&&!window.EBS_TESTE)EBSO.consentir(v);if(v==="sim"&&!window.EBS_TESTE)gtag("consent","update",{analytics_storage:"granted"});d.remove()}
+d.querySelector(".sim").onclick=function(){fim("sim")};d.querySelector(".nao").onclick=function(){fim("nao")};document.body.appendChild(d)});
+</script>
+</head>
+<body>
+
+<div class="progresso" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5"><i id="barra"></i></div>
+<div class="marca"><img src="data:image/png;base64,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" alt="Event Business School"></div>
+
+<main id="palco">
+
+  <section class="ecra pele-video" data-id="inicio" data-tipo="abertura" data-escuro="1">
+    <div class="fundo">
+      <video id="abertura-video" muted loop playsinline autoplay preload="auto" poster="assets/abertura-rosa.jpg" aria-hidden="true" disablepictureinpicture>
+        <source src="assets/abertura-rosa.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="bloco">
+      <p class="kicker">Event Business School</p>
+      <h1 class="titulo">Importante</h1>
+      <p class="texto">O preenchimento deste questionário não garante a entrada na Event Business School.</p>
+      <p class="texto">Este questionário será avaliado pessoalmente, de forma muito cuidadosa, para selecionar apenas quem cumpre os pré-requisitos e está comprometida em construir ou fazer crescer o seu negócio de eventos.</p>
+      <label class="autoriza"><input type="checkbox" id="f-autoriza" data-versao="v4-2026-10"><span>Li e concordo com a <a href="../privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">política de privacidade</a>.</span></label>
+      <p class="erro" id="f-autoriza-erro" style="color:#FFB4AC;font-weight:700" hidden>Para continuares, marca a caixa da política de privacidade.</p>
+      <div class="acoes"><button type="button" class="btn" data-ir="nome">Começar</button></div>
+    </div>
+  </section>
+
+  <section class="ecra" data-id="nome" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="pergunta">Nome</h2>
+      <div class="campo" data-guarda="nome" data-regra="texto">
+        <input id="f-nome" name="nome" type="text" placeholder="O teu nome" autocomplete="name" autocapitalize="words">
+        <p class="erro" hidden>Escreve o teu nome.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="email" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="pergunta">E-mail</h2>
+      <div class="campo" data-guarda="email" data-regra="email">
+        <input id="f-email" name="email" type="email" placeholder="nome@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+        <p class="erro" hidden>Escreve um email válido.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="telefone" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="pergunta">WhatsApp</h2>
+      <div class="campo" data-guarda="telefone" data-regra="telefone">
+        <input id="f-telefone" name="telefone" type="tel" placeholder="912 345 678" autocomplete="tel" inputmode="tel">
+        <p class="erro" hidden>Escreve um número válido.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="fase" data-tipo="escolha" data-guarda="respostas.fase">
+    <div class="bloco">
+      <h2 class="titulo">Em que fase estás hoje no teu caminho dos eventos?</h2>
+      <ul class="opcoes">
+        <li><button type="button" data-ir="faz_sentido" data-fase="comecar" data-ramo="A"><span class="tecla">1</span><span class="rot">Ainda não faço eventos, mas quero começar</span><span class="caixa"></span></button></li>
+        <li><button type="button" data-ir="faz_sentido" data-fase="alguns" data-ramo="A"><span class="tecla">2</span><span class="rot">Já faço alguns eventos, mas ainda não vivo deles</span><span class="caixa"></span></button></li>
+        <li><button type="button" data-ir="faz_sentido" data-fase="vivo" data-ramo="B"><span class="tecla">3</span><span class="rot">Já vivo dos eventos e quero crescer</span><span class="caixa"></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ecra" data-id="faz_sentido" data-tipo="escolha" data-guarda="respostas.faz_sentido">
+    <div class="bloco largo">
+      <h2 class="titulo">A Event Business School faz sentido para ti?</h2>
+      <p class="texto">Lê com atenção tudo aquilo que podes esperar da Event Business School:</p>
+      <div class="programa">
+        <!-- o início muda conforme a fase; ela só vê o seu -->
+        <p class="texto" data-so-fase="comecar">Na Event Business School vais começar por te tornar profissional da organização e decoração de eventos: vais aprender a desenhar, decorar, organizar e realizar eventos para os teus clientes, assim como todo o processo de atendimento passo a passo, como uma profissional. Depois vais criar o teu negócio de eventos: o teu serviço, o teu cliente ideal, o teu preço e o que te torna diferente, com uma estratégia para atraíres os clientes certos e um processo de venda, com guião de reunião e proposta. Tudo o que precisas para te tornares profissional e teres um negócio de eventos pronto a funcionar.</p>
+        <p class="texto" data-so-fase="alguns">Na Event Business School vais organizar os teus eventos como uma profissional, com todo o processo de atendimento passo a passo, para seres reconhecida e valorizada pelos teus clientes, e vais estruturar o teu negócio de eventos: o teu serviço, o teu cliente ideal e o preço que te permite ser bem paga, uma estratégia para atraíres os clientes certos todos os meses e um processo de venda para transformares os pedidos que recebes em clientes. Para que os eventos que já fazes passem a ser o teu trabalho e um rendimento previsível, que te permite viver exclusivamente dos eventos.</p>
+        <p class="texto" data-so-fase="vivo">Na Event Business School vamos olhar para o teu negócio como está hoje e trabalhar o que te leva mais longe: preços que te permitem ser bem paga, uma estratégia para atraíres os clientes certos todos os meses e teres previsibilidade, um processo de venda para fechares mais eventos sem baixares o preço, e equipa e processos para deixares de fazer tudo sozinha e teres mais liberdade.</p>
+        <p class="texto">Como vai acontecer? De 15 em 15 dias encontramo-nos numa sessão de mentoria em grupo. Em cada sessão olho para o teu negócio e respondo às tuas dúvidas, na tua vez. É o meu olhar sobre o teu negócio. O formato é em grupo, mas a atenção que te dou é individual: eu e tu.</p>
+        <p class="texto">Entre as sessões, estou contigo na nossa comunidade privada. É lá que partilhas o que estás a fazer, tiras dúvidas, falas dos teus desafios e medos, e onde te acompanho para nunca te sentires sozinha, perdida ou a ficar para trás.</p>
+        <p class="texto">Vais ter também as minhas recomendações de materiais, fornecedores, programas, modelos de proposta e contrato, tudo o que precisas para não teres de descobrir tudo sozinha.</p>
+        <p class="texto">Na plataforma tens as aulas e os conteúdos extra, e as sessões ficam gravadas se não puderes estar ao vivo.</p>
+      </div>
+      <h3 class="sub">Este modelo de acompanhamento em grupo faz sentido para ti hoje?</h3>
+      <ul class="opcoes">
+        <li><button type="button" data-ir="porque"><span class="tecla">1</span><span class="rot">Sim</span><span class="caixa"></span></button></li>
+        <li><button type="button" data-ir="porque"><span class="tecla">2</span><span class="rot">Não</span><span class="caixa"></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ecra" data-id="porque" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="titulo">Porque acreditas que fazer parte da Event Business School, que te permite construir um negócio que serve a vida que queres ter, é a oportunidade ideal para ti nesta fase da tua vida?</h2>
+      <div class="campo" data-guarda="respostas.porque" data-regra="aberta">
+        <textarea id="f-porque" name="porque" rows="3" placeholder="Escreve aqui…"></textarea>
+        <p class="erro" hidden>Responde a esta pergunta para continuares.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="escolher" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="titulo">Entre todas as pessoas que se candidatam, escreve abaixo porque é que eu te devo escolher a ti:</h2>
+      <div class="campo" data-guarda="respostas.escolher" data-regra="aberta">
+        <textarea id="f-escolher" name="escolher" rows="3" placeholder="Escreve aqui…"></textarea>
+        <p class="erro" hidden>Responde a esta pergunta para continuares.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="investimento" data-tipo="escolha" data-guarda="respostas.investimento" data-guarda-val="investimento">
+    <div class="bloco">
+      <h2 class="titulo">O investimento total na Event Business School é de 3.000 € a pronto ou 12 prestações de 300 €. Tu tens capacidade de investir agora este dinheiro em ti, no teu negócio e na tua vida?</h2>
+      <ul class="opcoes">
+        <li><button type="button" data-ir="valeu_a_pena" data-val="pronto"><span class="tecla">1</span><span class="rot">Sim, a pronto</span><span class="caixa"></span></button></li>
+        <li><button type="button" data-ir="valeu_a_pena" data-val="prestacoes"><span class="tecla">2</span><span class="rot">Sim, em prestações</span><span class="caixa"></span></button></li>
+        <li><button type="button" data-ir="valeu_a_pena" data-val="nao"><span class="tecla">3</span><span class="rot">Não</span><span class="caixa"></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ecra" data-id="valeu_a_pena" data-tipo="campo">
+    <form class="bloco" novalidate>
+      <h2 class="titulo">Caso sejas aceite na Event Business School, o que precisa de acontecer contigo ao longo deste primeiro ano para dizeres que valeu a pena?</h2>
+      <div class="campo" data-guarda="respostas.valeu_a_pena" data-regra="aberta">
+        <textarea id="f-valeu" name="valeu_a_pena" rows="3" placeholder="Escreve aqui…"></textarea>
+        <p class="erro" hidden>Responde a esta pergunta para continuares.</p>
+      </div>
+      <div class="acoes"><button type="submit" class="btn">OK</button><span class="dica">Enter ↵</span></div>
+    </form>
+  </section>
+
+  <section class="ecra" data-id="fim" data-tipo="fim" data-destino="escola">
+    <div class="bloco">
+      <h2 class="titulo">Obrigada por completares a candidatura à Event Business School!</h2>
+      <p class="texto forte">Recebemos as tuas respostas com sucesso. A nossa equipa irá analisar cuidadosamente cada submissão e, caso sejas selecionada, entraremos em contacto para te informar sobre os próximos passos.</p>
+      <p class="texto forte">Agradecemos o teu interesse, vemo-nos do outro lado!</p>
+      <!-- Decisão da Adriana (2/12/2026, conhecimento/estrategia/ESTRUTURA.md): só quem pode investir (pronto ou prestações)
+           vê logo a marcação da conversa; quem disse «não» vê só o texto acima (a equipa fala primeiro). -->
+      <div class="marcacao" id="marcacao" hidden>
+        <h3 class="sub">Escolhe já o dia e a hora da nossa conversa</h3>
+        <!-- telemóvel: botão grande (o calendário embebido corta os horários a 390 px); computador: calendário embebido -->
+        <div class="acoes so-tel"><a class="btn grande" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07TbZROCEPwKG0w5SYVcOaLBQTKnJBKOiVVh6ZpLoSoO7uHDeAQnzmtUutLcdBVzuM6cTXfsFt" target="_blank" rel="noopener">Marcar a conversa</a></div>
+        <div class="agenda so-pc"><iframe data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07TbZROCEPwKG0w5SYVcOaLBQTKnJBKOiVVh6ZpLoSoO7uHDeAQnzmtUutLcdBVzuM6cTXfsFt?gv=true" title="Escolhe já o dia e a hora da nossa conversa" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button class="voltar" id="voltar" type="button" aria-label="Voltar à pergunta anterior" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  var TESTE = !!window.EBS_TESTE;
+  var ENDPOINT = 'https://ebs-webhooks.vercel.app/api/candidatura';
+  var EVENTOS = 'https://ebs-webhooks.vercel.app/api/funil-evento';
+  /* modo de teste: nada sai do browser; fica tudo aqui para conferir */
+  window.__ebsEnvios = [];
+  function sai(destino, url, opts){
+    if (TESTE) {
+      var b = opts && opts.body; try { b = JSON.parse(b); } catch(e){}
+      window.__ebsEnvios.push({destino: destino, body: b});
+      return Promise.resolve({ok: true, status: 200});
+    }
+    return fetch(url, opts);
+  }
+
+  var Q = new URLSearchParams(location.search);
+  var SID = Math.random().toString(36).slice(2, 12);
+  var jaVisto = {};
+  /* sem utm no link, a origem sai do site de onde a pessoa veio (igual ao formulário no ar) */
+  var ORIGEM = (function(){
+    if (Q.get('utm_source')) return {};
+    var o = window.EBSO && EBSO.origem();
+    if (o && o.utm_source && o.utm_source !== 'direto') return o;
+    var r = document.referrer, h = '';
+    try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch(e){}
+    if (!h) return {utm_source:'direto', utm_medium:'nenhum'};
+    var mapa = [[/google\./,'google','organico'],[/bing\./,'bing','organico'],[/duckduckgo\./,'duckduckgo','organico'],
+      [/chatgpt\.com|openai\.com/,'chatgpt','ia'],[/perplexity\./,'perplexity','ia'],[/gemini\.google/,'gemini','ia'],[/claude\.ai/,'claude','ia'],
+      [/instagram\./,'instagram','referrer'],[/facebook\.|fb\.|messenger\./,'facebook','referrer'],[/youtube\.|youtu\.be/,'youtube','referrer'],
+      [/linkedin\./,'linkedin','referrer'],[/eventbusinessschool\.(pt|com)$/,'site','referrer'],[/circle\.so/,'circle','referrer'],[/mailerlite|mlsend/,'email','referrer']];
+    for (var i = 0; i < mapa.length; i++) if (mapa[i][0].test(h)) return {utm_source:mapa[i][1], utm_medium:mapa[i][2], utm_content:h};
+    return {utm_source:h.slice(0,60), utm_medium:'referrer'};
+  })();
+  function utm(k){ return Q.get(k) || ORIGEM[k] || ''; }
+  function track(evento, detalhe){
+    var chave = evento + (detalhe || '');
+    if (jaVisto[chave]) return;
+    jaVisto[chave] = 1;
+    try {
+      sai('eventos', EVENTOS, {method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+        body: JSON.stringify({sid:SID, evento:evento, detalhe:(detalhe||'').slice(0,180), utm_source:utm('utm_source'), formulario:'escola-2027'})}).catch(function(){});
+    } catch(e){}
+  }
+  function avaria(msg){ track('avaria', atual + ' | ' + msg); }
+  var RUIDO = /_AutofillCallbackHandler|Java object is gone|webkit\.messageHandlers|fbq|fbevents|Script error\.?$/i;
+  window.addEventListener('error', function(e){
+    var msg = e.message || 'erro';
+    var deFora = e.filename && e.filename.indexOf(location.origin) !== 0 && e.filename.indexOf(location.href) !== 0;
+    if (RUIDO.test(msg) || deFora) return;
+    avaria(msg + ' @' + (e.lineno||'?'));
+  });
+  window.addEventListener('unhandledrejection', function(e){ avaria('promessa: ' + ((e.reason && e.reason.message) || e.reason || '')); });
+
+  /* vídeo da abertura: mudo, em loop, só com a imagem quando a pessoa pede menos movimento ou poupança de dados */
+  var vid = document.getElementById('abertura-video');
+  if (vid) {
+    var poupa = !!(navigator.connection && navigator.connection.saveData);
+    document.addEventListener('touchstart', function(){ try{ vid.play(); }catch(e){} }, {once:true});
+    vid.muted = true;
+    if (poupa) { vid.removeAttribute('autoplay'); vid.preload = 'none'; try { vid.pause(); } catch(e){} }
+    else { var p = vid.play && vid.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  track('abriu', 'escola-2027');
+
+  var ordem = ['inicio','nome','email','telefone','fase','faz_sentido','porque','escolher','investimento','valeu_a_pena','fim'];
+  var seguinte = {nome:'email', email:'telefone', telefone:'fase', porque:'escolher', escolher:'investimento', valeu_a_pena:'fim'};
+
+  var ecras = {};
+  [].forEach.call(document.querySelectorAll('.ecra'), function(s){ ecras[s.dataset.id] = s; });
+  var barra = document.getElementById('barra');
+  var progresso = barra.parentNode;
+  var btnVoltar = document.getElementById('voltar');
+
+  var dados = {nome:'', email:'', telefone:'', instagram:'', ramo:'', respostas:{}, investimento:'', destino:''};
+  var percurso = [];
+  var atual = 'inicio';
+  var enviadoFinal = false, enviadoParcial = '';
+
+  function guarda(caminho, valor){
+    if (!caminho) return;
+    if (caminho.indexOf('respostas.') === 0) dados.respostas[caminho.slice(10)] = valor;
+    else dados[caminho] = valor;
+  }
+
+  function pinta(id){
+    var n = Math.max(0, ordem.indexOf(id)), t = ordem.length;
+    var pct = Math.max(5, Math.round(((n + 1) / t) * 100));
+    barra.style.width = pct + '%';
+    progresso.setAttribute('aria-valuenow', pct);
+  }
+
+  /* o início do programa muda conforme a fase; ela só vê o seu */
+  function mostraFase(f){
+    [].forEach.call(document.querySelectorAll('[data-so-fase]'), function(p){ p.hidden = p.dataset.soFase !== f; });
+  }
+  mostraFase('comecar');
+
+  function abre(id, comAnimacao){
+    var anterior = ecras[atual], alvo = ecras[id];
+    if (!alvo) return;
+    if (anterior && anterior !== alvo && comAnimacao !== false){
+      var sa = anterior;
+      sa.classList.remove('on');
+      sa.classList.add('sai');
+      setTimeout(function(){ sa.classList.remove('sai'); }, 280);
+    } else if (anterior) {
+      anterior.classList.remove('on', 'sai');
+    }
+    atual = id;
+    document.body.classList.toggle('escuro', alvo.dataset.escuro === '1');
+    pinta(id);
+    alvo.classList.remove('sai');
+    alvo.classList.add('on');
+    window.scrollTo(0, 0);
+    if (vid) { if (id === 'inicio') { if (!poupa) { var p = vid.play && vid.play(); if (p && p.catch) p.catch(function(){}); } } else { try { vid.pause(); } catch(e){} } }
+    var tipo = alvo.dataset.tipo;
+    btnVoltar.hidden = (tipo === 'abertura' || tipo === 'fim' || percurso.length === 0);
+    var campo = alvo.querySelector('input, textarea');
+    if (campo && matchMedia('(min-width:640px)').matches) { try { campo.focus({preventScroll:true}); } catch(e){ campo.focus(); } }
+    if (tipo === 'fim') final(alvo);
+    else if (id !== 'inicio') track('passo', id);
+    if (id === 'fase') track('dados_completos', 'contactos');
+  }
+
+  function vai(id){ percurso.push(atual); abre(id); }
+
+  btnVoltar.addEventListener('click', function(){
+    var anterior = percurso.pop();
+    if (!anterior) return;
+    abre(anterior);
+  });
+
+  /* ---- opções: escolher avança sozinho, sem botão ---- */
+  [].forEach.call(document.querySelectorAll('.opcoes button'), function(b){
+    b.addEventListener('click', function(){
+      var secao = b.closest('.ecra');
+      [].forEach.call(secao.querySelectorAll('.opcoes button'), function(o){ o.classList.remove('escolhida'); });
+      b.classList.add('escolhida');
+      if (b.dataset.ramo) dados.ramo = b.dataset.ramo;
+      if (b.dataset.fase) mostraFase(b.dataset.fase);
+      var rot = b.querySelector('.rot').textContent.trim();
+      guarda(secao.dataset.guarda, rot);                                   /* respostas.* fica com as palavras da opção */
+      if (secao.dataset.guardaVal) guarda(secao.dataset.guardaVal, b.dataset.val || rot); /* investimento: pronto | prestacoes | nao */
+      setTimeout(function(){ vai(b.dataset.ir); }, 130);
+    });
+  });
+
+  /* ---- abertura: sem a caixa da privacidade não se começa ---- */
+  [].forEach.call(document.querySelectorAll('[data-tipo="abertura"] [data-ir]'), function(b){
+    b.addEventListener('click', function(){
+      var cx = document.getElementById('f-autoriza');
+      if (cx && !cx.checked) { document.getElementById('f-autoriza-erro').hidden = false; cx.focus(); return; }
+      if (cx) dados.consentimento = { marcado: true, versao: cx.dataset.versao, pagina: location.origin + location.pathname };
+      track('comecou'); vai(b.dataset.ir);
+    });
+  });
+
+  /* ---- campos: todos obrigatórios ---- */
+  function valida(campo){
+    var el = campo.querySelector('input, textarea');
+    var v = el.value.trim();
+    var regra = campo.dataset.regra, ok;
+    if (regra === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    else if (regra === 'telefone') ok = v.replace(/[^0-9]/g, '').length >= 9;
+    else if (regra === 'aberta') ok = v.length >= 8;
+    else ok = v.length >= 2;
+    campo.classList.toggle('mal', !ok);
+    campo.querySelector('.erro').hidden = ok;
+    if (!ok) { el.focus(); return null; }
+    el.value = v;
+    return v;
+  }
+
+  var cxAut = document.getElementById('f-autoriza');
+  if (cxAut) cxAut.addEventListener('change', function(){ if (cxAut.checked) document.getElementById('f-autoriza-erro').hidden = true; });
+
+  [].forEach.call(document.querySelectorAll('[data-tipo="campo"] form'), function(f){
+    var secao = f.closest('.ecra');
+    var campo = f.querySelector('.campo');
+    var el = campo.querySelector('input, textarea');
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var v = valida(campo);
+      if (v === null) return;
+      guarda(campo.dataset.guarda, v);
+      if (secao.dataset.id === 'telefone') parcial();   /* salvaguarda de quem desiste a meio */
+      vai(seguinte[secao.dataset.id]);
+    });
+    el.addEventListener('input', function(){
+      if (campo.classList.contains('mal')) { campo.classList.remove('mal'); campo.querySelector('.erro').hidden = true; }
+    });
+    if (el.tagName === 'TEXTAREA') {
+      el.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); f.dispatchEvent(new Event('submit', {cancelable:true})); }
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    var secao = ecras[atual];
+    if (!secao || secao.dataset.tipo !== 'escolha') return;
+    var n = parseInt(ev.key, 10);
+    if (!n) return;
+    var botoes = secao.querySelectorAll('.opcoes button');
+    if (botoes[n - 1]) { ev.preventDefault(); botoes[n - 1].click(); }
+  });
+
+  /* ---- final ---- */
+  function final(secao){
+    dados.destino = secao.dataset.destino;   /* escola */
+    /* quem pode investir vê logo a marcação da conversa (decisão de 2/12/2026) */
+    var marca = ['pronto','prestacoes'].indexOf(dados.investimento) >= 0;
+    dados.respostas.marcacao_mostrada = marca;
+    var bloco = document.getElementById('marcacao');
+    if (bloco) {
+      bloco.hidden = !marca;
+      secao.classList.toggle('com-marcacao', marca);
+      var quadro = bloco.querySelector('iframe[data-src]');
+      if (marca && quadro && matchMedia('(min-width:640px)').matches) { quadro.src = quadro.dataset.src; quadro.removeAttribute('data-src'); }
+      if (marca) track('marcacao', 'mostrada');
+    }
+    track('concluiu', dados.destino);
+    if (dados.email && !enviadoFinal) {
+      dados.event_id = 'cand-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    }
+    if (dados.email && !enviadoFinal && window.fbq && !TESTE) {
+      try { fbq('track', 'Lead', {content_name: 'Formulario Viver de Eventos', content_category: dados.destino}); } catch(e){}
+      if (['pronto','prestacoes'].indexOf(dados.investimento) >= 0) {
+        try { fbq('trackCustom', 'CandidaturaQualificada', {content_category: dados.destino, investimento: dados.investimento}); } catch(e){}
+        try { fbq('track', 'SubmitApplication', {}, {eventID: dados.event_id}); } catch(e){}
+      }
+    }
+    envia(false);
+    if (window.EBSO && dados.email && !TESTE) EBSO.passo('candidatura', {email: dados.email, nome: dados.nome, detalhe: dados.destino || ''});
+  }
+
+  function corpo(parcialFlag){
+    return JSON.stringify({
+      nome: dados.nome, email: dados.email, telefone: dados.telefone, instagram: dados.instagram,
+      ramo: dados.ramo, respostas: dados.respostas, investimento: dados.investimento,
+      destino: dados.destino, parcial: parcialFlag, enviado_em: new Date().toISOString(),
+      formulario: 'escola-2027',
+      utm_source: utm('utm_source'), utm_medium: utm('utm_medium'), utm_campaign: utm('utm_campaign'),
+      utm_content: utm('utm_content'),
+      consentimento: dados.consentimento || { marcado: false },
+      event_id: dados.event_id || '', fbp: cookie('_fbp'), fbc: fbc(),
+      event_source_url: location.href.split('#')[0],
+      visitante: window.EBSO ? EBSO.id() : ''
+    });
+  }
+  function cookie(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function fbc(){
+    var c = cookie('_fbc'); if (c) return c;
+    var id = Q.get('fbclid'); return id ? 'fb.1.' + Date.now() + '.' + id : '';
+  }
+
+  /* nenhuma candidatura se perde se a Vercel falhar: cópia de reserva direta na Supabase + fila neste browser */
+  var RESERVA = 'https://taoenupjhkwqmvpammir.supabase.co/rest/v1/candidaturas_reserva';
+  var RESERVA_CHAVE = 'sb_publishable_28xyyBUdmemZ7KIR8wzJOQ_dnn3r3h2';
+  var FILA = 'ebs_fila_candidaturas';
+  function reserva(body, parcialFlag){
+    try {
+      sai('reserva', RESERVA, {method:'POST', keepalive:true, mode:'cors',
+        headers:{'Content-Type':'application/json','apikey':RESERVA_CHAVE,'Prefer':'return=minimal'},
+        body: JSON.stringify({parcial: parcialFlag, email: dados.email, dados: JSON.parse(body)})}).catch(function(){});
+    } catch(e){}
+  }
+  function filaLer(){ try { return JSON.parse(localStorage.getItem(FILA) || '[]'); } catch(e){ return []; } }
+  function filaGravar(f){ try { localStorage.setItem(FILA, JSON.stringify(f.slice(-20))); } catch(e){} }
+  function filaJuntar(body){ var f = filaLer(); f.push({body: body, t: Date.now()}); filaGravar(f); }
+  function filaEnviar(){
+    if (TESTE) return;
+    var f = filaLer(); if (!f.length) return;
+    f.forEach(function(item){
+      try {
+        fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: item.body, mode:'cors'})
+          .then(function(r){ if (r.ok) filaGravar(filaLer().filter(function(x){ return x.t !== item.t; })); })
+          .catch(function(){});
+      } catch(e){}
+    });
+  }
+  function envia(parcialFlag){
+    if (enviadoFinal || !dados.email) return;
+    if (!parcialFlag) enviadoFinal = true;
+    var body = corpo(parcialFlag);
+    reserva(body, parcialFlag);
+    try {
+      sai('candidatura', ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: body, keepalive:true, mode:'cors'})
+        .then(function(r){ if (!r.ok && !parcialFlag) { filaJuntar(body); setTimeout(filaEnviar, 8000); } })
+        .catch(function(){ if (!parcialFlag) { filaJuntar(body); setTimeout(filaEnviar, 8000); } });
+    } catch(e){ if (!parcialFlag) filaJuntar(body); }
+  }
+  setTimeout(filaEnviar, 3000);
+
+  function parcial(){ enviadoParcial = atual; envia(true); }
+  window.addEventListener('pagehide', function(){
+    if (enviadoFinal || !dados.email || enviadoParcial === atual) return;
+    enviadoParcial = atual;
+    envia(true);
+  });
+
+  /* pré-visualização: index.html#ecra=faz_sentido&fase=vivo abre um ecrã sozinho */
+  window.addEventListener('hashchange', function(){
+    var pedido = (location.hash.match(/ecra=([a-z0-9_-]+)/i) || [])[1];
+    if (pedido && ecras[pedido] && pedido !== atual) location.reload();
+  });
+  var pedido = (location.hash.match(/ecra=([a-z0-9_-]+)/i) || [])[1];
+  var fasePedida = (location.hash.match(/fase=(comecar|alguns|vivo)/) || [])[1];
+  if (fasePedida) mostraFase(fasePedida);
+  if (pedido && ecras[pedido]) abre(pedido, false);
+  else abre('inicio', false);
+})();
+</script>
+</body>
+</html>
